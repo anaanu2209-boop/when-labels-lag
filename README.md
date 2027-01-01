@@ -18,6 +18,16 @@ Online regression · Capital Bikeshare · 731 days
 
 Codex explains the research, starts and tests the app, then gives you a local link and walks you through how a reporting delay changes forecast coverage. [Preview the walkthrough](SETUP.md).
 
+## Other coding agents
+
+For **Claude Code**, **Gemini CLI**, **Cursor** or **GitHub Copilot**, open the same project folder in a local session with repository instructions enabled. In an editor, choose agent mode with terminal access. Send **`setup`** on its own. If prompted, start Docker and reply **Docker is ready**.
+
+If the agent misses the shortcut, paste this message instead.
+
+> Read AGENTS.md and follow SETUP.md for this project. Explain the research, check Docker, start and test the app, then give me the local URL and walk me through the examples.
+
+Automatic loading depends on the client and its settings. A remote or chat-only session can explain the steps. To run the app on your computer, use a local agent or the [manual quick start](#manual-quick-start). [See the instruction files](SETUP.md#agent-instructions).
+
 ## Manual quick start
 
 Use a browser and a terminal to run every guided experiment. No AI account, Codex, editor or programming experience is required. This project includes the code, research notes and data needed for the examples. You can explore it without downloading the original research data or fitting models.

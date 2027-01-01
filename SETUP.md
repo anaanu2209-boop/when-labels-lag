@@ -6,9 +6,9 @@ The model draws a band around tomorrow’s expected rentals. A narrow band is us
 
 ## Get it running
 
-Open this repository in Codex and send **`setup`** as the entire message. The [repository instructions](AGENTS.md) guide Codex through the research, prerequisites, launch and experiments. A new [Codex session in the repository](https://developers.openai.com/codex/guides/agents-md/) picks up those instructions. If your client skips them, say “Read AGENTS.md and carry out its setup instructions.” The terminal route below works independently.
+For [guided agent setup](#agent-instructions), open the repository locally and send **`setup`** in chat. You can also use the terminal instructions below.
 
-1. Install [Docker Desktop](https://docs.docker.com/get-docker/) for macOS, Windows or Linux if needed. Open it and wait for the engine to start. A local Linux Docker Engine with the [Compose plugin](https://docs.docker.com/compose/install/) also works. Use Linux containers. Check `docker info` and `docker compose version`. In Codex, reply **Docker is ready** when prompted.
+1. Install [Docker Desktop](https://docs.docker.com/get-docker/) for macOS, Windows or Linux if needed. Open it and wait for the engine to start. A local Linux Docker Engine with the [Compose plugin](https://docs.docker.com/compose/install/) also works. Use Linux containers. Check `docker info` and `docker compose version`. In an agent session, reply **Docker is ready** when prompted.
 2. In a terminal at the root of this clone, run `python3 tools/setup.py` with Python 3.9 or newer. On Windows use `py -3 tools/setup.py`. The helper uses the standard library. The first Docker build needs network access to fetch the base image and packages. The study data are already here.
 3. Open [the working experiment](http://127.0.0.1:8771/forecast/poc) on the machine running Docker. The helper prints the active links. It checks the service, eight routes, browser assets, in-container unit tests and 3 numerical or categorical examples. The checks verify reproducibility of this snapshot. They cannot validate the scientific hypothesis.
 
@@ -86,3 +86,21 @@ The [full research record](RESEARCH.md) covers the evidence review, assumptions,
 If a different checkout or program owns the default port, leave it running. Use `python3 tools/setup.py --port 18771` and open [this alternate link](http://127.0.0.1:18771/forecast/poc). Substitute 18771 for 8771 in the other URLs and include `--port 18771` on subsequent commands, including `--stop`. This gives the second checkout its own Compose project.
 
 If Docker is unreachable, check `docker context show` and `docker info` in your terminal. A sandbox denial can require local tool approval even with Docker running. A permissions issue on a managed computer may require its administrator. Keep credentials private. For a default-port startup failure inspect `docker compose ps` and `docker compose logs --tail 60 app`. For an alternate port use the same project name with the suffix, for example `docker compose -p anushka-001-late-signals-p18771 logs --tail 60 app`. Verify network access if the image build cannot pull packages. Avoid deleting unrelated images or containers.
+
+## Agent instructions
+
+Open the folder containing `compose.yaml` as a local project. Send **`setup`** as your entire chat message. Each entry below points to the same [shared instructions](AGENTS.md). This guide supplies the project-specific commands, example results and research interpretation.
+
+| Client | Project file | How it reaches the guide |
+| --- | --- | --- |
+| Codex | [AGENTS.md](AGENTS.md) | Reads the project instructions directly |
+| [Claude Code](https://code.claude.com/docs/en/memory) | [CLAUDE.md](CLAUDE.md) | Imports the shared instructions with `@AGENTS.md` |
+| [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/) | [GEMINI.md](GEMINI.md) | Imports the shared instructions with `@./AGENTS.md` |
+| [Cursor](https://cursor.com/docs/context/rules) | [setup.mdc](.cursor/rules/setup.mdc) | An always-applied project rule recognises the chat request |
+| [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) | [copilot-instructions.md](.github/copilot-instructions.md) | Repository instructions direct an agent to this guide |
+
+Keep the hidden `.cursor` and `.github` directories when moving the project. Start a fresh session after updating. If automatic instructions are disabled or the shortcut is missed, paste this request.
+
+> Read AGENTS.md and follow SETUP.md for this project. Explain the research, check Docker, start and test the app, then give me the local URL and walk me through the examples.
+
+If asked to install or start Docker, do so on the computer that will run the app and reply **Docker is ready** in the same chat. A remote session's loopback address belongs to that remote environment. For a local launch without agent access, follow the [manual quick start](README.md#manual-quick-start).

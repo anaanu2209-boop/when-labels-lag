@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="readme-sha256" content="35c74945234fd216faa672e85aa4707676d32463f3bf4bf51610b564cd9c7d2b">
+<meta name="readme-sha256" content="657eef3dae8db84dc49496f25698f9e48b0c3d84be34ef6b5bd613177339a50c">
 <meta name="referrer" content="no-referrer">
 <title>Late signals · Reader’s guide</title><style>
 *{box-sizing:border-box}html{scroll-padding-top:1.5rem}
@@ -40,21 +40,22 @@ h1,h2,h3{break-after:avoid}pre,tr,figure,img{break-inside:avoid}pre{background:w
 <body id="top"><div class="wrap">
 <aside><div class="label">Contents</div><strong>Late signals</strong>
 <nav aria-label="Contents"><a href="#start-with-codex"><span>01</span>Start with Codex</a>
-<a href="#manual-quick-start"><span>02</span>Manual quick start</a>
-<a href="#get-the-files"><span>03</span>Get the files</a>
-<a href="#install-docker"><span>04</span>Install Docker</a>
-<a href="#start-the-app"><span>05</span>Start the app</a>
-<a href="#follow-the-experiment"><span>06</span>Follow the experiment</a>
-<a href="#stop-and-restart"><span>07</span>Stop and restart</a>
-<a href="#use-another-port"><span>08</span>Use another port</a>
-<a href="#run-with-python-alone"><span>09</span>Run with Python alone</a>
-<a href="#troubleshooting"><span>10</span>Troubleshooting</a>
-<a href="#how-the-research-works"><span>11</span>How the research works</a>
-<a href="#what-would-change-the-conclusion"><span>12</span>What would change the conclusion?</a>
-<a href="#research-and-references"><span>13</span>Research and references</a>
-<a href="#optional-automated-checks"><span>14</span>Optional automated checks</a>
-<a href="#reproduce-the-analysis"><span>15</span>Reproduce the analysis</a>
-<a href="#pass-the-study-on"><span>16</span>Pass the study on</a></nav></aside>
+<a href="#other-coding-agents"><span>02</span>Other coding agents</a>
+<a href="#manual-quick-start"><span>03</span>Manual quick start</a>
+<a href="#get-the-files"><span>04</span>Get the files</a>
+<a href="#install-docker"><span>05</span>Install Docker</a>
+<a href="#start-the-app"><span>06</span>Start the app</a>
+<a href="#follow-the-experiment"><span>07</span>Follow the experiment</a>
+<a href="#stop-and-restart"><span>08</span>Stop and restart</a>
+<a href="#use-another-port"><span>09</span>Use another port</a>
+<a href="#run-with-python-alone"><span>10</span>Run with Python alone</a>
+<a href="#troubleshooting"><span>11</span>Troubleshooting</a>
+<a href="#how-the-research-works"><span>12</span>How the research works</a>
+<a href="#what-would-change-the-conclusion"><span>13</span>What would change the conclusion?</a>
+<a href="#research-and-references"><span>14</span>Research and references</a>
+<a href="#optional-automated-checks"><span>15</span>Optional automated checks</a>
+<a href="#reproduce-the-analysis"><span>16</span>Reproduce the analysis</a>
+<a href="#pass-the-study-on"><span>17</span>Pass the study on</a></nav></aside>
 <main><div class="label">Manual setup &amp; research guide</div>
 <h1 id="late-signals">Late signals</h1>
 <p><strong>A bike operator needs to decide how many bikes to move tonight. Yesterday’s final count is still missing. If the forecast promises to cover nine days out of ten, how badly can it fail during the month the operator needs it most?</strong></p>
@@ -69,6 +70,13 @@ h1,h2,h3{break-after:avoid}pre,tr,figure,img{break-inside:avoid}pre{background:w
 <li>If prompted, <a href="#install-docker">install Docker</a> or start it, then reply <strong>Docker is ready</strong> in the same session.</li>
 </ol>
 <p>Codex explains the research, starts and tests the app, then gives you a local link and walks you through how a reporting delay changes forecast coverage. <a href="SETUP.md">Preview the walkthrough</a>.</p>
+<h2 id="other-coding-agents">Other coding agents</h2>
+<p>For <strong>Claude Code</strong>, <strong>Gemini CLI</strong>, <strong>Cursor</strong> or <strong>GitHub Copilot</strong>, open the same project folder in a local session with repository instructions enabled. In an editor, choose agent mode with terminal access. Send <strong><code>setup</code></strong> on its own. If prompted, start Docker and reply <strong>Docker is ready</strong>.</p>
+<p>If the agent misses the shortcut, paste this message instead.</p>
+<blockquote>
+<p>Read AGENTS.md and follow SETUP.md for this project. Explain the research, check Docker, start and test the app, then give me the local URL and walk me through the examples.</p>
+</blockquote>
+<p>Automatic loading depends on the client and its settings. A remote or chat-only session can explain the steps. To run the app on your computer, use a local agent or the <a href="#manual-quick-start">manual quick start</a>. <a href="SETUP.md#agent-instructions">See the instruction files</a>.</p>
 <h2 id="manual-quick-start">Manual quick start</h2>
 <p>Use a browser and a terminal to run every guided experiment. No AI account, Codex, editor or programming experience is required. This project includes the code, research notes and data needed for the examples. You can explore it without downloading the original research data or fitting models.</p>
 <table>

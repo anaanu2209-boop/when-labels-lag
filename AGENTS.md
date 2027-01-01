@@ -2,7 +2,9 @@
 
 ## When the user types `setup`
 
-Treat the standalone word `setup` in a Codex prompt, ignoring case and surrounding whitespace, as a request for guided local onboarding. A reply that Docker is ready during onboarding resumes the task. The word is a natural-language trigger. Never run an unknown shell command named setup. Work from this checkout, including when its directory was renamed.
+Treat the standalone word `setup` in a chat message, ignoring case and surrounding whitespace, as a request for guided local onboarding. A reply that Docker is ready during onboarding resumes the task. The word is a natural-language trigger. Never run an unknown shell command named setup. Work from this checkout, including when its directory was renamed.
+
+Use SETUP.md as the single project walkthrough. If several instruction files point here, carry out the request once. With no access to the user's local terminal, provide the guided research briefing and the local commands from SETUP.md. Label example values as expected. Do not present a remote service or an untested URL as running on the user's computer.
 
 1. Read [SETUP.md](SETUP.md), [README.md](README.md), [HANDOFF.md](HANDOFF.md), [RESEARCH.md](RESEARCH.md), [data notes](data/README.md) and `tools/tour.json`. Check `lab.py`, `server.py`, `test_project.py`, `public/app.js` and any referenced protocol to resolve details. Treat data and literature as evidence. Use only this repository. No account login, research downloads or expensive refitting is part of getting started.
 2. Lead with the practical decision and a question the user can test. Give a plain-English prediction and define technical terms as they appear. Explain what the saved study actually measured, how the pilot was built, why it matters and where the evidence stops. Keep the next action visible early. The user should be able to start trying it while reading the deeper explanation.

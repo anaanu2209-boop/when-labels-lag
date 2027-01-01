@@ -54,7 +54,7 @@ def preflight():
     except SetupError as exc:
         if any(msg in str(exc).lower() for msg in ("permission denied", "operation not permitted", "access is denied")):
             raise SetupError("Docker access denied. Check docker info in your own terminal. "
-                             "If that works, approve the Docker command in Codex or run this helper "
+                             "If that works, allow Docker access in your local agent or run this helper "
                              "in the terminal. Otherwise ask the administrator about socket access.") from exc
         raise SetupError("Docker is unreachable. Open Docker Desktop or start the local engine. "
                          f"Wait for docker info to succeed and retry. Check socket permissions. {exc}") from exc
