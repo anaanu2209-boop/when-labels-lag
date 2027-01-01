@@ -10,7 +10,15 @@ The model draws a band around tomorrow’s expected rentals. A narrow band is us
 
 Online regression · Capital Bikeshare · 731 days
 
-## Start here
+## Start with Codex
+
+1. [Clone or extract this project](#get-the-files). In Codex, open the folder containing [AGENTS.md](AGENTS.md) and `compose.yaml`, then start a new session.
+2. In the Codex chat box, send **`setup`** as your entire message.
+3. If prompted, [install Docker](#install-docker) or start it, then reply **Docker is ready** in the same session.
+
+Codex explains the research, starts and tests the app, then gives you a local link and walks you through how a reporting delay changes forecast coverage. [Preview the walkthrough](SETUP.md).
+
+## Manual quick start
 
 Use a browser and a terminal to run every guided experiment. No AI account, Codex, editor or programming experience is required. This project includes the code, research notes and data needed for the examples. You can explore it without downloading the original research data or fitting models.
 
@@ -282,8 +290,6 @@ These shortcuts preserve the manual workflow. The helper uses a local Docker ins
 | Test application logic and documentation without Docker | `python3 -B -m unittest -v` |
 
 The [scenario file](tools/tour.json) gives each set of controls and the exact expected fields. Check the [numerical tests](test_project.py) for additional cases. For an optional browser test, install Node 22 and Chrome, then run `npm install --ignore-scripts` followed by `npm test` against the default running instance.
-
-If you use Codex, open this folder and send **`setup`** as a message. The [guided setup](SETUP.md) and [agent instructions](AGENTS.md) remain available. These prompts are not shell commands.
 
 ## Reproduce the analysis
 
