@@ -8,7 +8,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -v
-      - run: docker compose up --build --wait
-      - run: curl --fail --silent --output /dev/null http://127.0.0.1:8771/api/forecast
+      - run: python3 tools/setup.py
       - if: always()
         run: docker compose down

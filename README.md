@@ -2,6 +2,8 @@
 
 When demand reports arrive late, can a forecast still tell us how uncertain it is?
 
+**New here?** Open this clone in Codex and type **`setup`**. You’ll get an explanation in plain language, a technical research walkthrough, Docker checks and a guided experiment. For a terminal start run `python3 tools/setup.py` or follow the [step-by-step guide](SETUP.md).
+
 **001 · stats1 · Provisional pilot**
 
 Online regression · Capital Bikeshare · 731 days

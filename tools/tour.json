@@ -1,0 +1,40 @@
+{
+  "title": "Late signals",
+  "slug": "forecast",
+  "compose": "anushka-001-late-signals",
+  "port": 8771,
+  "cases": [
+    {
+      "name": "Two extra reporting days",
+      "controls": {},
+      "expect": {
+        "summary.adaptive.coverage": 0.89071038251,
+        "summary.adaptive.worst": 0.78571428571,
+        "summary.rolling.worst": 0.75,
+        "delta": 123.16952672
+      }
+    },
+    {
+      "name": "Six extra reporting days",
+      "controls": {
+        "delay": 6
+      },
+      "expect": {
+        "summary.adaptive.worst": 0.60714285714,
+        "summary.rolling.worst": 0.67857142857,
+        "delta": 459.07293151
+      }
+    },
+    {
+      "name": "No extra delay",
+      "controls": {
+        "delay": 0
+      },
+      "expect": {
+        "summary.adaptive.worst": 0.75,
+        "summary.rolling.worst": 0.78571428571,
+        "delta": -30.934356998
+      }
+    }
+  ]
+}
