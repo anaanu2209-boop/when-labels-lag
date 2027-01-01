@@ -52,6 +52,10 @@ def preflight():
     try:
         engine = command(["docker", "info", "--format", "{{.OSType}}"], timeout=15)
     except SetupError as exc:
+        if any(msg in str(exc).lower() for msg in ("permission denied", "operation not permitted", "access is denied")):
+            raise SetupError("Docker access denied. Check docker info in your own terminal. "
+                             "If that works, approve the Docker command in Codex or run this helper "
+                             "in the terminal. Otherwise ask the administrator about socket access.") from exc
         raise SetupError("Docker is unreachable. Open Docker Desktop or start the local engine. "
                          f"Wait for docker info to succeed and retry. Check socket permissions. {exc}") from exc
     if engine != "linux":
@@ -88,6 +92,9 @@ def check_port(port):
     with socket.socket() as sock:
         try:
             sock.bind(("127.0.0.1", port))
+        except PermissionError as exc:
+            raise SetupError("Checking the local port requires permission to bind a loopback socket. "
+                             "Run this helper in a terminal with local network access.") from exc
         except OSError as exc:
             raise SetupError(f"Loopback port {port} is unavailable. Retry with --port and a free port.") from exc
 

@@ -1,6 +1,5 @@
 """Regression checks for a first-time setup. No Docker daemon needed here."""
 from pathlib import Path
-import socket
 import unittest
 from unittest.mock import Mock, patch
 from urllib.parse import urlencode
@@ -43,12 +42,18 @@ class Onboarding(unittest.TestCase):
                 with self.assertRaisesRegex(setup.SetupError, failure):
                     setup.preflight()
 
+    def test_socket_denial_is_distinct_from_a_stopped_engine(self):
+        with patch.dict(setup.os.environ, {"DOCKER_HOST": "unix:///local", "DOCKER_CONTEXT": ""}), \
+             patch.object(setup.shutil, "which", return_value="docker"), \
+             patch.object(setup, "command", side_effect=["2", "--wait-timeout", setup.SetupError("permission denied")]):
+            with self.assertRaisesRegex(setup.SetupError, "Docker access denied"):
+                setup.preflight()
+
     def test_busy_port_and_other_checkout(self):
-        with socket.socket() as sock:
-            sock.bind(("127.0.0.1", 0))
-            sock.listen()
+        with patch.object(setup.socket, "socket") as client:
+            client.return_value.__enter__.return_value.bind.side_effect = OSError("occupied")
             with self.assertRaisesRegex(setup.SetupError, "unavailable"):
-                setup.check_port(sock.getsockname()[1])
+                setup.check_port(18080)
         with patch.object(setup, "command", return_value=str(Path.cwd().parent / "other-copy")):
             with self.assertRaisesRegex(setup.SetupError, "different checkout"):
                 setup.check_owner(Mock(return_value="abc123"))
