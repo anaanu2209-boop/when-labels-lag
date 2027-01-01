@@ -1,0 +1,14 @@
+name: Verify standalone build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v
+      - run: docker compose up --build --wait
+      - run: curl --fail --silent --output /dev/null http://127.0.0.1:8771/api/forecast
+      - if: always()
+        run: docker compose down

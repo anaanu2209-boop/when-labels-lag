@@ -1,0 +1,11 @@
+{
+  "name": "anushka-001-late-signals",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}
