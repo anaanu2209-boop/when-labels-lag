@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="readme-sha256" content="657eef3dae8db84dc49496f25698f9e48b0c3d84be34ef6b5bd613177339a50c">
+<meta name="readme-sha256" content="af048f7ea150bb25b3d4d9e58e0ac8796c0b122d48be7c444065eaa0c2d26c88">
 <meta name="referrer" content="no-referrer">
 <title>Late signals · Reader’s guide</title><style>
 *{box-sizing:border-box}html{scroll-padding-top:1.5rem}
@@ -70,6 +70,19 @@ h1,h2,h3{break-after:avoid}pre,tr,figure,img{break-inside:avoid}pre{background:w
 <li>If prompted, <a href="#install-docker">install Docker</a> or start it, then reply <strong>Docker is ready</strong> in the same session.</li>
 </ol>
 <p>Codex explains the research, starts and tests the app, then gives you a local link and walks you through how a reporting delay changes forecast coverage. <a href="SETUP.md">Preview the walkthrough</a>.</p>
+<h3 id="choose-a-model-and-effort-for-each-task">Choose a model and effort for each task</h3>
+<p>Send <strong><code>router on</code></strong> in the project chat. Then try <strong>Explain this study in two sentences</strong> followed by <strong>Audit the statistical assumptions and design a stronger validation study</strong>. For each new task, the assistant explains its choice of model and reasoning effort before it works. It can suggest different settings for difficult stages. Send <strong><code>router off</code></strong> to stop. For just one task try <strong>Use $ai-task-orchestrator to review the study limitations.</strong></p>
+<p>The <a href=".agents/skills/ai-task-orchestrator/SKILL.md">skill</a> uses the <a href=".agents/skills/ai-task-orchestrator/references/master-skill.md">original decision rules</a> and includes a <a href=".codex/agents/model-router.toml">model router</a> among 12 specialist profiles. The catalogue is a snapshot. Your account and client determine which options you can use. If the client cannot change the current chat, the choice is advisory. In Codex CLI, <code>/model</code> lets you select a supported pair yourself. If a client misses the shortcut, ask it to read the skill and its linked protocol for this chat.</p>
+<p>To <strong>apply the choice to a fresh task</strong>, use the optional <a href="tools/route.py">Python launcher</a> in a Git checkout with a signed-in Codex CLI. From the project folder, run any one of these commands. On Windows replace <code>python3</code> with <code>py -3</code>.</p>
+<pre class="sh"><code>python3 tools/route.py --list
+python3 tools/route.py &quot;Evaluate this study&#39;s main assumption&quot;
+python3 tools/route.py --run &quot;Explain the main finding in README.md in two sentences&quot;</code></pre>
+<ul>
+<li><code>--list</code> shows the model and effort pairs shared by the project and the local CLI.</li>
+<li>A request alone sends the text to Codex for one recommendation. It leaves the task unexecuted.</li>
+<li><code>--run</code> makes a fresh selection, then starts one noninteractive <code>codex exec</code> with that model and effort. Check the run header for the settings used. The new task starts in this repository without your chat history. It can use tools within the CLI's permissions. Use interactive chat for work needing approvals.</li>
+</ul>
+<p>The launcher uses your own Codex allowance. Keep secrets and private records out of prompts. It leaves global preferences unchanged. If your CLI lacks <code>codex debug models</code> or <code>codex exec --effort</code>, use the in-chat skill. The manual guide and the app work without any of these tools.</p>
 <h2 id="other-coding-agents">Other coding agents</h2>
 <p>For <strong>Claude Code</strong>, <strong>Gemini CLI</strong>, <strong>Cursor</strong> or <strong>GitHub Copilot</strong>, open the same project folder in a local session with repository instructions enabled. In an editor, choose agent mode with terminal access. Send <strong><code>setup</code></strong> on its own. If prompted, start Docker and reply <strong>Docker is ready</strong>.</p>
 <p>If the agent misses the shortcut, paste this message instead.</p>
@@ -121,8 +134,8 @@ docker compose exec -T app python -m unittest -v</code></pre>
 <p>Choose <strong>one</strong> way to obtain the project. If you already have the folder, go straight to the folder check.</p>
 <ol type="1">
 <li><strong>Someone sent you a ZIP.</strong> Save it in a folder you can write to. On Windows right-click and select <strong>Extract All</strong>. On macOS double-click the ZIP in Finder. On Linux use your archive manager’s <strong>Extract</strong> action. Open the extracted folder. Keep the files together, including hidden files. You can skip Git and GitHub entirely. If the ZIP came from a colleague, use only a copy from a trusted sender.</li>
-<li><strong>You have private repository access.</strong> Sign in to the authorised account, visit <a href="https://github.com/anaanu2209-boop/when-labels-lag">when-labels-lag</a> and choose <strong>Code → Download ZIP</strong>. Extract it as above. GitHub may add <code>-main</code> to the folder name. See <a href="https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives">GitHub’s archive instructions</a>.</li>
-<li><strong>You use Git.</strong> In a terminal, choose the parent directory where the project should live and run the following. Use your existing Git credentials when prompted. A private repository requires access.</li>
+<li><strong>Download from GitHub.</strong> Open <a href="https://github.com/anaanu2209-boop/when-labels-lag">when-labels-lag</a> and choose <strong>Code → Download ZIP</strong>. Extract the entire archive. GitHub may add <code>-main</code> to the folder name.</li>
+<li><strong>You use Git.</strong> Run this command from the directory where you want to keep the project.</li>
 </ol>
 <pre class="sh"><code>git clone https://github.com/anaanu2209-boop/when-labels-lag.git</code></pre>
 <h3 id="find-the-right-folder">Find the right folder</h3>

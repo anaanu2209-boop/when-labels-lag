@@ -18,6 +18,26 @@ Online regression · Capital Bikeshare · 731 days
 
 Codex explains the research, starts and tests the app, then gives you a local link and walks you through how a reporting delay changes forecast coverage. [Preview the walkthrough](SETUP.md).
 
+### Choose a model and effort for each task
+
+Send **`router on`** in the project chat. Then try **Explain this study in two sentences** followed by **Audit the statistical assumptions and design a stronger validation study**. For each new task, the assistant explains its choice of model and reasoning effort before it works. It can suggest different settings for difficult stages. Send **`router off`** to stop. For just one task try **Use $ai-task-orchestrator to review the study limitations.**
+
+The [skill](.agents/skills/ai-task-orchestrator/SKILL.md) uses the [original decision rules](.agents/skills/ai-task-orchestrator/references/master-skill.md) and includes a [model router](.codex/agents/model-router.toml) among 12 specialist profiles. The catalogue is a snapshot. Your account and client determine which options you can use. If the client cannot change the current chat, the choice is advisory. In Codex CLI, `/model` lets you select a supported pair yourself. If a client misses the shortcut, ask it to read the skill and its linked protocol for this chat.
+
+To **apply the choice to a fresh task**, use the optional [Python launcher](tools/route.py) in a Git checkout with a signed-in Codex CLI. From the project folder, run any one of these commands. On Windows replace `python3` with `py -3`.
+
+```sh
+python3 tools/route.py --list
+python3 tools/route.py "Evaluate this study's main assumption"
+python3 tools/route.py --run "Explain the main finding in README.md in two sentences"
+```
+
+- `--list` shows the model and effort pairs shared by the project and the local CLI.
+- A request alone sends the text to Codex for one recommendation. It leaves the task unexecuted.
+- `--run` makes a fresh selection, then starts one noninteractive `codex exec` with that model and effort. Check the run header for the settings used. The new task starts in this repository without your chat history. It can use tools within the CLI's permissions. Use interactive chat for work needing approvals.
+
+The launcher uses your own Codex allowance. Keep secrets and private records out of prompts. It leaves global preferences unchanged. If your CLI lacks `codex debug models` or `codex exec --effort`, use the in-chat skill. The manual guide and the app work without any of these tools.
+
 ## Other coding agents
 
 For **Claude Code**, **Gemini CLI**, **Cursor** or **GitHub Copilot**, open the same project folder in a local session with repository instructions enabled. In an editor, choose agent mode with terminal access. Send **`setup`** on its own. If prompted, start Docker and reply **Docker is ready**.
@@ -55,8 +75,8 @@ Open **[the experiment](http://127.0.0.1:8771/forecast/poc)** on this computer. 
 Choose **one** way to obtain the project. If you already have the folder, go straight to the folder check.
 
 1. **Someone sent you a ZIP.** Save it in a folder you can write to. On Windows right-click and select **Extract All**. On macOS double-click the ZIP in Finder. On Linux use your archive manager’s **Extract** action. Open the extracted folder. Keep the files together, including hidden files. You can skip Git and GitHub entirely. If the ZIP came from a colleague, use only a copy from a trusted sender.
-2. **You have private repository access.** Sign in to the authorised account, visit [when-labels-lag](https://github.com/anaanu2209-boop/when-labels-lag) and choose **Code → Download ZIP**. Extract it as above. GitHub may add `-main` to the folder name. See [GitHub’s archive instructions](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives).
-3. **You use Git.** In a terminal, choose the parent directory where the project should live and run the following. Use your existing Git credentials when prompted. A private repository requires access.
+2. **Download from GitHub.** Open [when-labels-lag](https://github.com/anaanu2209-boop/when-labels-lag) and choose **Code → Download ZIP**. Extract the entire archive. GitHub may add `-main` to the folder name.
+3. **You use Git.** Run this command from the directory where you want to keep the project.
 
 ```sh
 git clone https://github.com/anaanu2209-boop/when-labels-lag.git

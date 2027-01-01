@@ -99,7 +99,9 @@ Open the folder containing `compose.yaml` as a local project. Send **`setup`** a
 | [Cursor](https://cursor.com/docs/context/rules) | [setup.mdc](.cursor/rules/setup.mdc) | An always-applied project rule recognises the chat request |
 | [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) | [copilot-instructions.md](.github/copilot-instructions.md) | Repository instructions direct an agent to this guide |
 
-Keep the hidden `.cursor` and `.github` directories when moving the project. Start a fresh session after updating. If automatic instructions are disabled or the shortcut is missed, paste this request.
+For optional [model and effort routing](README.md#choose-a-model-and-effort-for-each-task), send `router on` before your next task and `router off` when finished. Keep the hidden `.agents`, `.codex`, `.cursor` and `.github` directories when moving the project.
+
+Start a fresh session after updating. If automatic instructions are disabled or the shortcut is missed, paste this request.
 
 > Read AGENTS.md and follow SETUP.md for this project. Explain the research, check Docker, start and test the app, then give me the local URL and walk me through the examples.
 

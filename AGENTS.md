@@ -14,6 +14,12 @@ Use SETUP.md as the single project walkthrough. If several instruction files poi
 6. Include a substantive technical briefing in the same response, even if the prompt was only one word. Cover the research question, evidence gap, sample and unit of analysis, preprocessing, estimator, assumptions, comparator, uncertainty, validation, limitations and a counterexample. Trace one control through the implementation to the displayed result. Separate observed pilot values from proposed targets. Cite specific sections, file paths and at least two actual sources from RESEARCH.md with their links. Distinguish interactive recomputation from saved artifacts. End with a feasible follow-up experiment, its failure criterion and a longer thesis direction. Be specific and curious. Avoid claims of validation or novelty beyond the evidence.
 7. Respect a request for a shorter tour or read-only explanation. Setup must leave tracked files unchanged. Keep other projects, private sources and remote services outside its scope.
 
+## Optional model and effort routing
+
+On the standalone message `router on`, read [ai-task-orchestrator](.agents/skills/ai-task-orchestrator/SKILL.md) and its linked protocol. Enable it only for this chat and acknowledge briefly. For each distinct task while enabled, classify the request, check supported pairs, show the recommended model and effort with a short reason, then continue. On `router off` stop applying the protocol. An explicit one-task invocation of `$ai-task-orchestrator` lasts only for that task.
+
+Distinguish proposed settings from any confirmed change. Keep `setup` and other project walkthroughs intact. Explain the [separate CLI run](README.md#choose-a-model-and-effort-for-each-task) when the user wants to apply a choice and the client cannot switch. Never automatically re-submit a task to the launcher.
+
 ## Maintaining this study
 
 This repository is an independent study. Read [README.md](README.md), [HANDOFF.md](HANDOFF.md) and [RESEARCH.md](RESEARCH.md) first. Keep code, data derivatives, tests, research notes and build configuration here. Use project-relative paths. No parent workspace, sibling project, local agent profile or private input may be required for testing or running the application.
